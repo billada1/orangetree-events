@@ -17,6 +17,8 @@ import nye2025tahir from '../assets/photos/nye-2025-tahir.webp';
 import nye2025dance from '../assets/photos/nye-2025-dance.webp';
 import tvHosts from '../assets/photos/turkish-vibes-hosts.webp';
 import tvPlanning from '../assets/photos/turkish-vibes-planning.webp';
+import seksendortBand from '../assets/photos/seksendort-2024.jpg';
+import alay57 from '../assets/photos/alay-57-2026.jpg';
 import r100Crowd from '../assets/photos/r100-crowd.webp';
 import r100Dancers from '../assets/photos/r100-dancers.webp';
 import r100Circle from '../assets/photos/r100-circle.webp';
@@ -69,6 +71,8 @@ export const photos: Record<string, Photo> = {
   r100Banner: { src: r100Banner, alt: { en: 'Republic 100 banner: Cumhuriyet Bayramı Kutlu Olsun, Sydney, 29.10.2023', tr: 'Cumhuriyet 100 afişi: Cumhuriyet Bayramı Kutlu Olsun, Sydney, 29.10.2023' } },
   tvHosts: { src: tvHosts, alt: { en: 'Two hosts smiling at the DJ booth with the Turkish Vibes logo on the screen behind them, 2018', tr: 'Arkadaki ekranda Turkish Vibes logosuyla DJ kabininde gülümseyen iki sunucu, 2018' } },
   tvPlanning: { src: tvPlanning, alt: { en: 'The Turkish Vibes team around a long table with laptops and flyers, one holding up the poster for the 13 October 2018 night', tr: 'Dizüstü bilgisayarlar ve el ilanlarıyla uzun bir masanın etrafındaki Turkish Vibes ekibi; biri 13 Ekim 2018 gecesinin afişini tutuyor' } },
+  seksendortBand: { src: seksendortBand, alt: { en: 'Seksendört backstage at the Metro Theatre, Sydney, after their February 2024 concert', tr: 'Seksendört, Şubat 2024 konserinin ardından Sydney Metro Theatre’ın kulisinde' } },
+  alay57: { src: alay57, alt: { en: 'Bülent Ada of Orange Tree with a cast member in uniform in front of the 57th Regiment and the ANZACs backdrop', tr: 'Orange Tree’den Bülent Ada, 57. Alay ve Anzaklar fonunun önünde üniformalı bir oyuncuyla' } },
   nye2025dance: { src: nye2025dance, alt: { en: 'Guests dancing hand in hand in front of the New Year 2025 stage at Star Palace', tr: 'Star Palace’ta Yılbaşı 2025 sahnesinin önünde el ele dans eden konuklar' } },
 };
 
