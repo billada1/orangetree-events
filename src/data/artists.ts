@@ -47,6 +47,7 @@ const list: Artist[] = [
   },
   { slug: 'buray', image: 'buray', instagram: 'buraymusic', name: 'Buray', role: singer },
   { slug: 'teoman', image: 'teoman', instagram: 'teomanofficial', name: 'Teoman', role: { en: 'Rock singer and songwriter', tr: 'Rock şarkıcısı, söz yazarı' } },
+  { slug: 'mogollar', image: 'mogollar', name: 'Moğollar', role: { en: 'Anatolian rock band, since 1967', tr: '1967’den beri Anadolu rock grubu' } },
   { slug: 'cahit-berkay', image: 'cahit-berkay', name: 'Cahit Berkay', role: { en: 'Musician, Moğollar', tr: 'Müzisyen, Moğollar' } },
   { slug: 'emrah-karaca', image: 'emrah-karaca', name: 'Emrah Karaca', role: { en: 'Lead singer, Moğollar', tr: 'Solist, Moğollar' } },
   { slug: 'tibet-agirtan', image: 'tibet-agirtan', name: 'Tibet Ağırtan', role: { en: 'Rock musician, Mavi Sakal', tr: 'Rock müzisyeni, Mavi Sakal' } },

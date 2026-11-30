@@ -133,6 +133,19 @@ export const extra: Record<string, ArtistExtra> = {
     },
     facts: [{ label: born, value: '20 November 1967, Istanbul' }, { label: known, value: 'Paramparça, Senden Önce Senden Sonra, 17, Papatya' }],
   },
+  'mogollar': { official: true, wiki: { en: 'Moğollar', tr: 'Moğollar' },
+    bio: {
+      en: [
+        'Moğollar are one of the pioneers of Turkish rock and among the founders of Anatolian rock. The band formed in Istanbul at the end of 1967, with Cahit Berkay among its founders, and set out to blend the beat sound of the time with Anatolian folk music; songs like “Kaleden Kaleye Şahin Uçurdum” showed the way to that new sound.',
+        'Over the years Cem Karaca and Barış Manço both sang with the band. Moğollar reformed in 1993, and Emrah Karaca, Cem Karaca’s son, joined on vocals and guitar in 2007. In 2020 they marked 53 years with the album Anatolian Sun. Cahit Berkay and Emrah Karaca brought the Moğollar songs to our Teoman Rockfest in 2017.',
+      ],
+      tr: [
+        'Moğollar, Türk rock müziğinin öncülerinden ve Anadolu rock’ın kurucularından. Grup 1967 sonunda İstanbul’da, kurucuları arasında Cahit Berkay’ın da olduğu beş genç müzisyenle kuruldu; dönemin beat sesini Anadolu halk müziğiyle buluşturmayı amaçladı. “Kaleden Kaleye Şahin Uçurdum” gibi şarkılar bu yeni sesin yolunu açtı.',
+        'Yıllar içinde Cem Karaca ve Barış Manço da grupla şarkı söyledi. Moğollar 1993’te yeniden bir araya geldi; Cem Karaca’nın oğlu Emrah Karaca 2007’de vokal ve gitarla gruba katıldı. 2020’de 53. yıllarını Anatolian Sun albümüyle kutladılar. Cahit Berkay ve Emrah Karaca, 2017’deki Teoman Rockfest’imize Moğollar şarkılarını taşıdı.',
+      ],
+    },
+    facts: [{ label: { en: 'Formed', tr: 'Kuruluş' }, value: '1967, Istanbul' }, { label: known, value: 'Anatolian rock, Anatolian Sun (2020)' }],
+  },
   'cahit-berkay': {
     spotify: '2NaZUnDZ5k0I6MjUFmVX8T', wiki: { tr: 'Cahit Berkay' },
     credit: { by: 'Sakhalinio', licence: 'CC BY-SA 4.0', file: 'Cahit Berkay 20191214.jpg' },
