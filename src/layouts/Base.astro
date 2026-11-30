@@ -78,5 +78,14 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
     <slot />
   </main>
   <Footer lang={lang} />
+  <script>
+    // Every form that posts to our API carries the time the page was ready. The server refuses posts
+    // without it, which stops simple bots from firing sign-ups at the API (see public/api/subscribe/).
+    for (const f of document.querySelectorAll<HTMLFormElement>('form[action^="/api/"]')) {
+      let t = f.querySelector<HTMLInputElement>('input[name=t]');
+      if (!t) { t = document.createElement('input'); t.type = 'hidden'; t.name = 't'; f.append(t); }
+      t.value = String(Date.now());
+    }
+  </script>
 </body>
 </html>

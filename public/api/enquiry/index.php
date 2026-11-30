@@ -17,7 +17,7 @@ header('Cache-Control: no-store');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST'); http_response_code(405); exit; }
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !preg_match('#^https://((www|new)\.)?orangetree\.events$#', $origin)) { http_response_code(403); exit; }
+if (!preg_match('#^https://((www|new)\.)?orangetree\.events$#', $origin)) { http_response_code(403); exit; }
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) { http_response_code(413); exit; }
 
 $lang = (($_POST['lang'] ?? '') === 'tr') ? 'tr' : 'en';
@@ -33,8 +33,9 @@ if (!isset($types[$type])) $fail('type');
 
 // Spam checks: honeypot, too fast (under 3 s), too many links.
 if (!empty($_POST['website'])) $go($pre . '/thanks/?sent=enquiry&topic=' . $type);
-$t = (int)($_POST['t'] ?? 0);
-if ($t > 0 && (microtime(true) * 1000 - $t) < 3000) $go($pre . '/thanks/?sent=enquiry&topic=' . $type);
+$t = (string)($_POST['t'] ?? '');
+$age = ctype_digit($t) ? microtime(true) * 1000 - (float)$t : -1e12;
+if (abs($age) > 864e5 || ($age >= 0 && $age < 3000)) $go($pre . '/thanks/?sent=enquiry&topic=' . $type);
 
 $clean = function ($v, int $max = 300): string {
   $v = is_array($v) ? implode(', ', array_map('strval', $v)) : (string)$v;
@@ -130,7 +131,10 @@ if ($via === 'none') {
 @chmod($store . '/enquiries-' . date('Y-m') . '.jsonl', 0600);
 
 // Optional: add to the mailing list (double opt-in if configured).
-if ($fields['Newsletter'] === 'Yes' && !empty($cfg['BREVO_API_KEY'])) {
+$emKey = $store . '/rl-' . hash('sha256', 'sub-em|' . $email . '|' . date('Ymd'));
+$sentToday = (int)@file_get_contents($emKey) >= 1;
+if ($fields['Newsletter'] === 'Yes' && !empty($cfg['BREVO_API_KEY']) && !$sentToday) {
+  @file_put_contents($emKey, '1', LOCK_EX);
   $listId = (int)($lang === 'tr' ? ($cfg['BREVO_LIST_TR'] ?? 0) : ($cfg['BREVO_LIST_EN'] ?? 0));
   $doi = (int)($cfg['BREVO_DOI_TEMPLATE_ID'] ?? 0);
   $host = $_SERVER['HTTP_HOST'] ?? 'orangetree.events';
