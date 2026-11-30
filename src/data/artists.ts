@@ -47,7 +47,7 @@ const list: Artist[] = [
   },
   { slug: 'buray', image: 'buray', instagram: 'buraymusic', name: 'Buray', role: singer },
   { slug: 'teoman', image: 'teoman', instagram: 'teomanofficial', name: 'Teoman', role: { en: 'Rock singer and songwriter', tr: 'Rock şarkıcısı, söz yazarı' } },
-  { slug: 'mogollar', image: 'mogollar', name: 'Moğollar', role: { en: 'Anatolian rock band, since 1967', tr: '1967’den beri Anadolu rock grubu' } },
+  { slug: 'mogollar', image: 'mogollar', gallery: ['mogollarPortrait'], name: 'Moğollar', role: { en: 'Anatolian rock band, since 1967', tr: '1967’den beri Anadolu rock grubu' } },
   { slug: 'cahit-berkay', image: 'cahit-berkay', name: 'Cahit Berkay', role: { en: 'Musician, Moğollar', tr: 'Müzisyen, Moğollar' } },
   { slug: 'emrah-karaca', image: 'emrah-karaca', name: 'Emrah Karaca', role: { en: 'Lead singer, Moğollar', tr: 'Solist, Moğollar' } },
   { slug: 'tibet-agirtan', image: 'tibet-agirtan', name: 'Tibet Ağırtan', role: { en: 'Rock musician, Mavi Sakal', tr: 'Rock müzisyeni, Mavi Sakal' } },
@@ -84,8 +84,6 @@ const list: Artist[] = [
   { slug: 'selcuk-balci', image: 'selcuk-balci', name: 'Selçuk Balcı', instagram: 'selcukbalcii', role: { en: 'Black Sea folk singer, kemençe', tr: 'Karadeniz türküleri, kemençe' } },
   { slug: 'baris-komurcuoglu', image: 'baris-komurcuoglu', name: 'Barış Kömürcüoğlu', instagram: 'bariskomurcuogluofficial', role: { en: 'Singer', tr: 'Şarkıcı' } },
   { slug: 'mehmet-erdem', image: 'mehmet-erdem', name: 'Mehmet Erdem', instagram: 'mehmetmusic', role: singer },
-  { slug: 'burak-bulut', image: 'burak-bulut', name: 'Burak Bulut', instagram: 'burakkbulut23', role: singer },
-  { slug: 'serhan-ilbeyi', image: 'serhan-ilbeyi', name: 'Serhan İlbeyi', instagram: 'serhanilbeyi', role: { en: 'Singer', tr: 'Şarkıcı' } },
   { slug: 'tahir-bilgic', image: 'tahir-bilgic', instagram: 'tahircomedian', name: 'Tahir Bilgiç', local: true, role: comedian },
 ];
 

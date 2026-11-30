@@ -5,7 +5,7 @@ import { events, isUpcoming, type EventItem } from '../data/events';
 import { artistBySlug } from '../data/artists';
 import { photos } from '../data/photos';
 import { eventJsonLd } from '../data/schema';
-import { posterFor, artistImage } from '../data/media';
+import { posterFor, artistImage, thumbFor } from '../data/media';
 import { roleLine } from '../data/roles';
 import { googleCalUrl } from '../lib/calendar';
 import Signup from './Signup.astro';
@@ -19,8 +19,10 @@ const poster = posterFor(e, lang);
 // The event's own photo, or for NYE a past NYE photo shown as decoration. Other nights without a poster or
 // photo get a designed brand header rather than an unrelated stock photo.
 const own = e.image ? photos[e.image] : undefined;
-const ph = own ?? (e.kind === 'nye' ? photos.nye2023screen : undefined);
-const phAlt = own ? own.alt[lang] : '';
+// Failing that, the first performer's own photo (never a stock photo).
+const lead = !own && !poster ? (e.artists ?? []).map(artistBySlug).find((a) => a && artistImage(a)) : undefined;
+const ph = own ?? (lead ? { src: artistImage(lead)!.src, alt: { en: lead.name, tr: lead.name } } : undefined) ?? (e.kind === 'nye' ? photos.nye2023screen : undefined);
+const phAlt = own ? own.alt[lang] : lead ? lead.name : '';
 const role = roleLine(e, lang);
 const performers = (e.artists ?? []).map(artistBySlug).filter(Boolean);
 const evLd = eventJsonLd(e, lang, Astro.site!);
@@ -137,7 +139,7 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
     <section class="wrap rel" aria-labelledby="rel-h">
       <h2 id="rel-h" class="sub">{lang === 'tr' ? 'Benzer geceler' : 'More nights like this'}</h2>
       <ul class="rl">
-        {related.map((x) => { const p = posterFor(x); return (
+        {related.map((x) => { const p = thumbFor(x); return (
           <li><a href={href(lang, `/events/${x.slug}/`)}>
             {p ? <Image src={p} alt="" widths={[160, 320]} sizes="80px" class="rp" /> : <span class="rp rp0" aria-hidden="true"><img src="/emblem.svg" alt="" width="28" height="32" /></span>}
             <span class="rt"><span class="rn">{x.title[lang]}</span><span class="muted">{x.date ? fmtDate(x.date, lang, { year: true }) : x.year}</span></span>

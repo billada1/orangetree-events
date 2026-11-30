@@ -1,7 +1,6 @@
 /* Focus points for artist photos (centre of the face or group), so every crop keeps the artist in frame.
    Measured with face detection, then checked by eye. */
 .fp-baris-komurcuoglu { object-position: 48% 22% !important; }
-.fp-burak-bulut { object-position: 67% 26% !important; }
 .fp-buray { object-position: 43% 34% !important; }
 .fp-cahit-berkay { object-position: 47% 18% !important; }
 .fp-dj-ada { object-position: 52% 22% !important; }
@@ -27,7 +26,6 @@
 .fp-nida-rock { object-position: 55% 45% !important; }
 .fp-oguz-aksac { object-position: 52% 40% !important; }
 .fp-selcuk-balci { object-position: 55% 38% !important; }
-.fp-serhan-ilbeyi { object-position: 45% 28% !important; }
 .fp-sevcan-orhan { object-position: 50% 25% !important; }
 .fp-tahir-bilgic { object-position: 48% 22% !important; }
 .fp-teoman { object-position: 46% 42% !important; }

@@ -50,17 +50,6 @@ export const extra: Record<string, ArtistExtra> = {
     },
     facts: [{ label: born, value: '21 August 1991, Trabzon' }, { label: known, value: 'Hüznün Gemileri, Köz, Öptüm Nefesinden' }],
   },
-  'serhan-ilbeyi': {
-    bio: {
-      en: [
-        'Serhan İlbeyi is a Turkish singer who performs with his own band, Serhan İlbeyi ve Ekibi. His singles include “Eyvallah” and “Pancar Pezik” (2020) and the medley “Hıçkırık, Hop, Kar Yolla, Yılana Bak” (2022). He played Sydney for a Bayram celebration in April 2023.',
-      ],
-      tr: [
-        'Serhan İlbeyi, “Serhan İlbeyi ve Ekibi” olarak kendi grubuyla sahneye çıkan bir şarkıcı. Teklileri arasında “Eyvallah” ve “Pancar Pezik” (2020) ile “Hıçkırık, Hop, Kar Yolla, Yılana Bak” potpurisi (2022) bulunuyor. Nisan 2023’te bir Bayram eğlencesiyle Sydney’de sahne aldı.',
-      ],
-    },
-    facts: [{ label: known, value: 'Eyvallah, Pancar Pezik' }],
-  },
   'baris-komurcuoglu': { official: true,
     bio: {
       en: [
@@ -292,14 +281,6 @@ export const extra: Record<string, ArtistExtra> = {
       tr: ['Mehmet Erdem, en çok “Herkes Aynı Hayatta” ile tanınan şarkıcı, söz yazarı ve müzisyen. Yumuşak ve içten şarkılarıyla yurt içinde ve dışında konserlerin sevilen ismi.'],
     },
     facts: [{ label: known, value: 'Herkes Aynı Hayatta' }],
-  },
-  'burak-bulut': { official: true,
-    wiki: { tr: 'Burak Bulut' },
-    bio: {
-      en: ['Burak Bulut is a Turkish pop singer best known for his hit collaborations with Kurtuluş Kuş.'],
-      tr: ['Burak Bulut, özellikle Kurtuluş Kuş ile yaptığı sevilen ortak şarkılarla tanınan pop şarkıcısı.'],
-    },
-    facts: [{ label: born, value: '26 September 1996' }],
   },
   'tahir-bilgic': {
     wiki: { en: 'Tahir Bilgiç' },

@@ -9,6 +9,7 @@ import queue from '../assets/photos/queue.jpg';
 import crowd from '../assets/photos/crowd.jpg';
 import bwStage from '../assets/photos/bw-stage.jpg';
 import guitar from '../assets/photos/guitar.jpg';
+import mogollarPortrait from '../assets/photos/mogollar-portrait.jpg';
 import nye2023screen from '../assets/photos/nye-2023-screen.webp';
 import nye2023floor from '../assets/photos/nye-2023-floor.webp';
 import nye2025stage from '../assets/photos/nye-2025-stage.webp';
@@ -48,6 +49,7 @@ export const photos: Record<string, Photo> = {
   queue: { src: queue, alt: { en: 'Fans queuing outside the venue before doors', tr: 'Kapılar açılmadan önce sıra bekleyen hayranlar' } },
   crowd: { src: crowd, alt: { en: 'The crowd singing along under blue light', tr: 'Mavi ışık altında şarkılara eşlik eden kalabalık' } },
   bwStage: { src: bwStage, alt: { en: 'Black and white shot of the band on stage', tr: 'Sahnedeki grubun siyah beyaz fotoğrafı' } },
+  mogollarPortrait: { src: mogollarPortrait, alt: { en: 'Moğollar, the five members in a studio portrait', tr: 'Moğollar’ın beş üyesi stüdyo portresinde' } },
   guitar: { src: guitar, alt: { en: 'Guitarist mid-solo', tr: 'Solo atan gitarist' } },
   nye2023screen: { src: nye2023screen, alt: { en: 'A packed New Year’s Eve dance floor with the Orange Tree logo on screen', tr: 'Ekranda Orange Tree logosuyla dolu yılbaşı dans pisti' } },
   nye2023floor: { src: nye2023floor, alt: { en: 'Guests dancing under the ATAM 10th year screen', tr: 'ATAM 10. yıl ekranının altında dans eden konuklar' } },

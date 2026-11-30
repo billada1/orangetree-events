@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { past, type Kind } from '../data/events';
-import { posterFor } from '../data/media';
+import { thumbFor } from '../data/media';
 import { roleLine } from '../data/roles';
 import { artistBySlug } from '../data/artists';
 import { t, href, type Lang } from '../i18n/ui';
@@ -71,7 +71,7 @@ const YH = headingLevel === 'h1' ? 'h2' : 'h3';
         {groups.get(y)!.map((e) => (
           <li class="row" data-kind={e.kind} data-year={yearOf(e)} data-artists={(e.artists ?? []).join(' ')} data-q={fold([e.title.en, e.title.tr, e.venue ?? '', ...names(e)].join(' '))}>
             <span class="date">{dateLabel(e)}</span>
-            <span class="thumb" aria-hidden="true">{posterFor(e) ? <Image src={posterFor(e)!} alt="" width={64} height={80} fit="cover" /> : <img src="/emblem.svg" alt="" width="28" height="32" />}</span>
+            <span class="thumb" aria-hidden="true">{thumbFor(e) ? <Image src={thumbFor(e)!} alt="" width={64} height={80} fit="cover" /> : <img src="/emblem.svg" alt="" width="28" height="32" />}</span>
             <span class="what">
               <a href={href(lang, `/events/${e.slug}/`)} class="title">{e.title[lang]}{e.soldOut && <span class="so"> · {s.past.soldOut}</span>}</a>
               <span class="venue">{[e.venue, roleLine(e, lang), e.confirm && s.past.toConfirm].filter(Boolean).join(' · ')}</span>

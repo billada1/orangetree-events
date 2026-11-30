@@ -43,7 +43,7 @@ const stats = [
   [String(n('supported') + n('promotion') + n('fundraiser')), tr ? 'desteklediğimiz ve tanıttığımız gece' : 'nights supported and promoted'],
   ['10,000+', tr ? 'kişiye ulaşan topluluk ağları' : 'people across our community networks'],
 ];
-const leaveOut = ['mehmet-erdem', 'burak-bulut'];
+const leaveOut = ['mehmet-erdem'];
 const visiting = artists.filter((a) => !a.local && !leaveOut.includes(a.slug)).map((a) => a.name);
 const local = artists.filter((a) => a.local).map((a) => a.name);
 // Our own posters (Orange Tree logo on them), plus a live photo for Koray Avcı, who has no poster.

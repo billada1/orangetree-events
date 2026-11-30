@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { photos } from './photos';
 import { events, type EventItem } from './events';
-import type { Artist } from './artists';
+import { artistBySlug, type Artist } from './artists';
 
 const load = (mods: Record<string, { default: ImageMetadata }>) =>
   Object.fromEntries(Object.entries(mods).map(([p, m]) => [p.split('/').pop()!.replace(/\.(jpe?g|png|webp)$/, ''), m.default]));
@@ -15,6 +15,14 @@ export const posterFor = (e: EventItem, lang?: 'en' | 'tr'): ImageMetadata | und
 // Artist picture: a clean photo of the artist only (never a poster). Without one, pages show a designed monogram.
 export function artistImage(a: Artist): { src: ImageMetadata; poster: boolean } | undefined {
   if (a.image && artistImgs[a.image]) return { src: artistImgs[a.image], poster: false };
+  return undefined;
+}
+
+// A small picture for lists: the poster, else the night's own photo, else the first performer's photo.
+export function thumbFor(e: EventItem): ImageMetadata | undefined {
+  const p = posterFor(e) ?? (e.image ? photos[e.image]?.src : undefined);
+  if (p) return p;
+  for (const slug of e.artists ?? []) { const a = artistBySlug(slug); const im = a && artistImage(a); if (im) return im.src; }
   return undefined;
 }
 
