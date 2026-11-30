@@ -1,8 +1,11 @@
 name: Brevo key keep-alive
 
 # Brevo switches off API keys that go unused for 90 days, which would quietly stop the sign-up form.
-# Once a week this makes one read-only call (it reads the two mailing lists) so the key stays active.
-# If the call fails, the run fails and GitHub emails the repository owner.
+# Once a week this asks the WPX server to make one read-only call (it reads the two mailing lists), so the
+# key stays active. Brevo only accepts calls from allowed IP addresses, which include WPX's but not GitHub's,
+# so the call is made from /api/keepalive/ on orangetree.events (30 Nov 2026). The request carries a token
+# for today made from the Brevo key, never the key itself. If it fails, the run fails and GitHub emails
+# the repository owner.
 
 on:
   schedule:
@@ -17,14 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Read the EN and TR lists
+      - name: Ask WPX to read the EN and TR lists
         env:
           KEY: ${{ secrets.BREVO_API_KEY }}
-          LISTS: ${{ vars.BREVO_LIST_EN }} ${{ vars.BREVO_LIST_TR }}
         run: |
           test -n "$KEY" || { echo "BREVO_API_KEY is not set"; exit 1; }
-          for id in $LISTS; do
-            code=$(curl -s -o /tmp/list.json -w '%{http_code}' -H "api-key: $KEY" -H 'accept: application/json' "https://api.brevo.com/v3/contacts/lists/$id")
-            echo "List $id: HTTP $code, $(jq -r '.name // .message' /tmp/list.json), $(jq -r '.uniqueSubscribers // 0' /tmp/list.json) subscribers"
-            test "$code" = 200
-          done
+          token=$(printf 'ot-keepalive|%s' "$(date -u +%F)" | openssl dgst -sha256 -hmac "$KEY" -r | cut -d' ' -f1)
+          code=$(curl -s -o /tmp/k.json -w '%{http_code}' -X POST -H "X-Keepalive: $token" https://orangetree.events/api/keepalive/)
+          echo "HTTP $code"; jq -r '.lists[]? | "List \(.list): HTTP \(.http), \(.name)"' /tmp/k.json || cat /tmp/k.json
+          test "$code" = 200
