@@ -100,6 +100,13 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
           <a class="cal-l" href={gcal} rel="noopener" target="_blank" data-cal="google">{s.event.calGoogle} <span aria-hidden="true">↗</span></a>
         </div>
       )}
+      {up && !e.tickets && e.externalUrl && (
+        <div class="tix">
+          <p class="price">{s.event.onSale}</p>
+          <a class="btn btn-primary book" href={e.externalUrl} rel="noopener" target="_blank" data-ticket={e.slug}>{s.nav.getTickets} <span aria-hidden="true">↗</span><span class="sr-only"> ({s.event.newTab})</span></a>
+          <p class="muted small">{s.event.soldBy.replace('{org}', e.partner ?? '').replace('{host}', new URL(e.externalUrl).hostname.replace(/^www\./, ''))}</p>
+        </div>
+      )}
       {up && e.tickets && (
         <div class="tix">
           {e.tickets.url && e.date && <div class="cdw"><p class="small muted">{lang === 'tr' ? 'Kapıların açılmasına' : 'Doors open in'}</p><Countdown lang={lang} target={`${e.date}T${e.doors ?? '19:00'}:00+11:00`} /></div>}

@@ -12,6 +12,23 @@ import { photos } from '../data/photos';
 import { posters } from '../data/media';
 import nye2018Full from '../assets/brochure/nye-2018-full.jpg';
 import korayLive from '../assets/brochure/koray-avci-live.jpg';
+import mediaWall from '../assets/brochure/media-wall.jpg';
+import r100Crowd from '../assets/brochure/r100-crowd-2560.jpg';
+import r100Halay from '../assets/brochure/r100-halay-2560.jpg';
+import r100Stall from '../assets/brochure/r100-stall-2400.jpg';
+import r100Flags from '../assets/brochure/r100-flags-2400.jpg';
+import nyeScreen from '../assets/brochure/nye-2023-screen-2048.jpg';
+import concertCrowd from '../assets/brochure/concert-crowd-hd.jpg';
+import spTeoman from '../assets/brochure/sp-teoman.jpg';
+import spTeomanBand from '../assets/brochure/sp-teoman-band.jpg';
+import spKibariye from '../assets/brochure/sp-kibariye.jpg';
+import spKibariyeBand from '../assets/brochure/sp-kibariye-band.jpg';
+import spIlyas from '../assets/brochure/sp-ilyas.jpg';
+import spIlyasBand from '../assets/brochure/sp-ilyas-band.jpg';
+import spTvibes from '../assets/brochure/sp-tvibes.jpg';
+import spTvibesBand from '../assets/brochure/sp-tvibes-band.jpg';
+import spBuray from '../assets/brochure/sp-buray.jpg';
+import spBurayBand from '../assets/brochure/sp-buray-band.jpg';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang; kind: 'artists' | 'sponsors' }
 const { lang, kind } = Astro.props;
@@ -37,7 +54,7 @@ const wall: { src: ImageMetadata; label?: string }[] = [
   { src: posters['turkish-vibes-2019'] }, { src: posters['meyhane-night-2025'] },
 ].filter((w) => w.src);
 const venues = ['Max Watt’s', 'Liberty Hall', 'Metro Theatre', 'Enmore Theatre', 'The Star, Marquee', 'Seymour Centre', 'Bankstown Sports Club', 'The Renaissance, Lidcombe', 'Club Burwood RSL', 'Mary’s Underground'];
-const partners = ['ATAM', 'Culture Crew Australia', 'Turkuaz Nights', 'ITSA', 'Wish Events', 'Waves Entertainment', 'Austolian Youth Association'];
+const partners = ['ATAM', 'Culture Crew Australia', 'Diamond Stage Events', 'Turkuaz Nights', 'ITSA', 'Wish Events', 'Waves Entertainment', 'Austolian Youth Association'];
 
 const T = {
   artists: {
@@ -91,7 +108,21 @@ const benefits = tr
 const audience = tr
   ? [['Aileler', 'Yılbaşı ve kültür gecelerinde üç kuşak bir arada.'], ['Genç profesyoneller', 'Konserler, kulüp geceleri ve stand-up.'], ['Öğrenciler', 'ITSA gibi öğrenci kuruluşlarıyla birlikte.'], ['Çok kültürlü Sydney', 'Türk müziğini ve kültürünü seven herkes.']]
   : [['Families', 'Three generations together at New Year’s Eve and cultural nights.'], ['Young professionals', 'Concerts, club nights and stand-up.'], ['Students', 'With student groups such as ITSA.'], ['Multicultural Sydney', 'Everyone who loves Turkish music and culture.']];
-const supporters = ['Firebrand', 'Kekilli Jewellery', 'Toptune Auto', '24/7 Tax 2 You'];
+const supporters = ['Firebrand', 'Kekilli Jewellery', 'Top Tune Automotive', 'Flash Couriers', 'Nazar Kebab Manufacturing', 'Altınbaş Jewellery', 'Gold Brothers Jewellery', 'Adore Jewellery', 'New Star Kebab', 'Enfes Kebabs', 'Toros Foods', 'Saray Sweets', 'Tek Pack', '24/7 Tax 2 You'];
+// Sponsor bands from our own posters: each row shows the poster and, larger, the part where sponsors appear.
+const onPosters = [
+  { poster: spTeoman, band: spTeomanBand, label: tr ? 'Teoman Rockfest · Nisan 2017' : 'Teoman Rockfest · April 2017' },
+  { poster: spKibariye, band: spKibariyeBand, label: tr ? 'Kibariye · Anneler Günü 2018 · Diamond Stage Events ile' : 'Kibariye · Mother’s Day 2018 · with Diamond Stage Events' },
+  { poster: spIlyas, band: spIlyasBand, label: tr ? 'Kapalı gişe konser · Aralık 2018' : 'Sold-out concert · December 2018' },
+  { poster: spTvibes, band: spTvibesBand, label: tr ? 'Turkish Vibes · Kasım 2019 · ana ve platin sponsorlar' : 'Turkish Vibes · November 2019 · major and platinum sponsors' },
+  { poster: spBuray, band: spBurayBand, label: tr ? 'Buray · Kasım 2023 · Culture Crew Australia ile' : 'Buray · November 2023 · with Culture Crew Australia' },
+];
+const onNight = [
+  { src: r100Stall, cap: tr ? 'Cumhuriyet’in 100. yılı, Wyatt Park, 2023: ATAM ve Orange Tree pankartları binlerce kişinin önünde' : 'Republic 100, Wyatt Park, 2023: ATAM and Orange Tree banners in front of thousands' },
+  { src: nyeScreen, cap: tr ? 'Yılbaşı 2023: LED ekranda logolar, gece boyunca' : 'New Year’s Eve 2023: logos on the LED screen all night' },
+  { src: concertCrowd, cap: tr ? 'Kapalı gişe konser, Sydney, 2018' : 'Sold-out concert, Sydney, 2018' },
+  { src: r100Flags, cap: tr ? 'Cumhuriyet’in 100. yılı: bütün gün süren bir topluluk şenliği' : 'Republic 100: a full day with the whole community' },
+];
 const L = {
   about: tr ? 'Biz kimiz' : 'Who we are',
   track: tr ? 'Sahnedekiler' : 'On our stages',
@@ -109,14 +140,20 @@ const L = {
   season: tr ? 'Sezon ortaklığı' : 'Season partnership',
   seasonP: tr ? 'Konserler, kültür geceleri ve yılbaşını kapsayan, size özel hazırlanan bir yıllık ortaklık. Bütçenize ve hedeflerinize göre birlikte tasarlarız.' : 'A tailored year-long partnership across concerts, cultural nights and New Year’s Eve, shaped around your budget and goals.',
   thanks: tr ? 'Destekçilerimize teşekkürler' : 'Thank you to supporters including',
+  brandK: tr ? 'Gecede markanız' : 'Your brand on the night',
+  brandH: tr ? 'Logonuz, topluluğun tam ortasında' : 'Your logo, right in the middle of the crowd',
+  wallCap: tr ? 'Bir konserimizin sponsor fotoğraf duvarı (2018): konukların fotoğraflarında logonuz da yer alır.' : 'The sponsor media wall at one of our concerts (2018): every guest photo carries your logo.',
+  postersK: tr ? 'Afişlerimizdeki sponsorlar' : 'Sponsors on our posters',
+  postersH: tr ? 'Afişte, ekranda, salonda' : 'On the poster, the screen and the room',
+  postersP: tr ? 'Sponsorlarımız afişlerde, el ilanlarında, sosyal medyada ve etkinlik videolarında yer aldı. Aşağıda geçmiş gecelerimizin afişlerinden sponsor bölümleri.' : 'Our sponsors appeared on posters, flyers, social media and event videos. Below are the sponsor sections from some of our past posters.',
   inkind: tr ? 'Ayni destek de memnuniyetle karşılanır: çekiliş ödülleri, hizmetler ve ürünler.' : 'In-kind support is welcome too: raffle prizes, services and products.',
   cta: tr ? 'Hadi konuşalım' : 'Let’s talk',
   ctaP: tr ? 'Kısa ön başvuru formunu doldurun ya da bize yazın. Ekibimizden biri okuyup yanıtlıyor.' : 'Fill in the short expression of interest form, or email us. A real person reads every enquiry.',
   scan: tr ? 'Formu açmak için okutun' : 'Scan to open the form',
   prices: tr ? 'Fiyatlar AUD’dir ve yol göstermek içindir; her etkinliğin paketi sizinle netleştirilir.' : 'Prices in AUD, as a guide; each event’s package is confirmed with you.',
 };
-const cover = kind === 'artists' ? photos.heroStage : photos.nye2025stage;
-const mid = kind === 'artists' ? photos.crowd : photos.nye2023floor;
+const cover = kind === 'artists' ? photos.heroStage.src : r100Crowd;
+const mid = kind === 'artists' ? photos.crowd.src : r100Halay;
 ---
 <!doctype html>
 <html lang={tr ? 'tr' : 'en-AU'}>
@@ -127,8 +164,8 @@ const mid = kind === 'artists' ? photos.crowd : photos.nye2023floor;
 </head>
 <body>
   <!-- 1. Cover -->
-  <section class="page cover">
-    <Image src={cover.src} alt="" widths={[1800]} sizes="210mm" format="jpg" quality={78} class="full" />
+  <section class:list={['page cover', { split: kind === 'sponsors' }]}>
+    <Image src={cover} alt="" widths={[2400]} sizes="210mm" format="jpg" quality={82} class="full" />
     <div class="cshade"></div>
     <div class="cin">
       <div class="lg"><Logo animate={false} /></div>
@@ -149,14 +186,32 @@ const mid = kind === 'artists' ? photos.crowd : photos.nye2023floor;
       <div>{about.map((p) => <p class="body">{p}</p>)}</div>
       <ul class="stats">{stats.map(([v, l]) => <li><strong>{v}</strong><span>{l}</span></li>)}</ul>
     </div>
-    <figure class="band"><Image src={mid.src} alt="" widths={[1400]} sizes="180mm" format="jpg" quality={76} /></figure>
+    <figure class="band"><Image src={mid} alt="" widths={[2200]} sizes="180mm" format="jpg" quality={80} /></figure>
     {kind === 'artists'
       ? <div class="cols2"><div><h3>{L.venues}</h3><p class="tags">{venues.map((v) => <span>{v}</span>)}</p></div><div><h3>{L.partners}</h3><p class="tags">{partners.map((v) => <span>{v}</span>)}</p></div></div>
       : <div><h3>{L.audience}</h3><ul class="aud">{audience.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ul></div>}
   </section>
 
+  {kind === 'sponsors' && (
+    <section class="page dark">
+      <p class="kick">{L.brandK}</p>
+      <h2>{L.brandH}</h2>
+      <figure class="wallimg"><Image src={mediaWall} alt="" widths={[2400]} sizes="174mm" format="jpg" quality={82} /><figcaption>{L.wallCap}</figcaption></figure>
+      <ul class="night">{onNight.map(({ src, cap }) => <li><Image src={src} alt="" widths={[1400]} sizes="85mm" format="jpg" quality={80} /><span>{cap}</span></li>)}</ul>
+    </section>
+  )}
+
+  {kind === 'sponsors' && (
+    <section class="page light">
+      <p class="kick dk">{L.postersK}</p>
+      <h2 class="sm">{L.postersH}</h2>
+      <p class="body">{L.postersP}</p>
+      <ul class="spp">{onPosters.map(({ poster, band, label }) => <li><Image src={poster} alt="" widths={[500]} sizes="30mm" format="jpg" quality={82} class="pt" /><div class="pb"><Image src={band} alt="" widths={[1800]} sizes="136mm" format="jpg" quality={86} /><span>{label}</span></div></li>)}</ul>
+    </section>
+  )}
+
   <!-- 3. Track record -->
-  <section class="page dark">
+  {kind === 'artists' && <section class="page dark">
     <p class="kick">{L.track}</p>
     <h2>{tr ? 'Afişlerimizden bir seçki' : 'A few of our posters'}</h2>
     <ul class="wall">{wall.map(({ src, label }) => <li class:list={[{ ph: label }]}><Image src={src} alt="" widths={[420]} sizes="45mm" format="jpg" quality={76} />{label && <span class="wl">{label}</span>}</li>)}</ul>
@@ -164,7 +219,7 @@ const mid = kind === 'artists' ? photos.crowd : photos.nye2023floor;
       <div><h3>{L.visiting}</h3><p>{visiting.join(' · ')}</p></div>
       <div><h3>{L.local}</h3><p>{local.join(' · ')}</p></div>
     </div>
-  </section>
+  </section>}
 
   {kind === 'artists' ? (
     <section class="page light">
@@ -278,6 +333,21 @@ const mid = kind === 'artists' ? photos.crowd : photos.nye2023floor;
   .season { background: #14110F; color: #F5EFE8; border-radius: 5mm; padding: 6mm; } .season p { font-size: 10pt; line-height: 1.5; margin: 0 0 2mm; } .season .fine { color: #B5ABA1; }
   .thx { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; font-size: 9.5pt; margin: 0; padding-top: 4mm; border-top: 1px solid #D9CCBF; }
 
+  .cover.split .full { height: 64%; }
+  .cover.split .cin { justify-content: flex-start; }
+  .cover.split .cin > div:nth-child(2) { margin-top: auto; margin-bottom: 12mm; }
+  .cover.split h1 { font-size: 46pt; }
+  .cover.split .cshade { background: linear-gradient(180deg, rgba(13,11,10,.7), rgba(13,11,10,0) 22%, rgba(13,11,10,0) 45%, #0D0B0A 62%); }
+  .wallimg { margin: 0 0 6mm; } .wallimg img { width: 100%; height: 84mm; object-fit: cover; border-radius: 5mm; display: block; }
+  .wallimg figcaption, .night span { font-size: 9pt; line-height: 1.45; color: #E2D8CE; margin-top: 2.5mm; display: block; }
+  .night { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 5mm; }
+  .night img { width: 100%; height: 52mm; object-fit: cover; border-radius: 4mm; display: block; }
+  .spp { list-style: none; margin: 5mm 0 0; padding: 0; display: grid; gap: 3.5mm; }
+  .spp li { display: grid; grid-template-columns: 22mm 1fr; gap: 5mm; align-items: center; background: #fff; border: 1px solid #E8DDD2; border-radius: 4mm; padding: 3mm; }
+  .spp .pt { width: 22mm; height: 29mm; object-fit: cover; object-position: top; border-radius: 2mm; display: block; }
+  .spp .pb img { width: auto; max-width: 100%; height: auto; max-height: 27mm; border-radius: 2mm; display: block; }
+  .spp .pb span { display: block; margin-top: 2mm; font-family: 'Dosis Variable', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 9pt; }
+  h2.sm { font-size: 28pt; margin-bottom: 5mm; }
   .back { background: #EE5A3A; color: #14110F; }
   .bin { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4mm; }
   .back h2 { font-size: 60pt; margin: 6mm 0 2mm; }

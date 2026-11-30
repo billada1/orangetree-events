@@ -86,6 +86,7 @@ const doorsIso = featured?.date ? `${featured.date}T${featured.doors ?? '19:00'}
                 <h3><a href={href(lang, `/events/${e.slug}/`)}>{e.title[lang]}</a></h3>
                 <p class="muted small"><span class="sr-only">{fmtDate(e.date!, lang, { weekday: true })}. </span>{e.note?.[lang]} {e.venue}.</p>
                 {roleLine(e, lang) && <p class="org">{roleLine(e, lang)}</p>}
+                {(e.tickets?.url ?? e.externalUrl) && <p class="tk"><a href={e.tickets?.url ?? e.externalUrl} rel="noopener" target="_blank" data-ticket={e.slug}>{s.nav.getTickets} <span aria-hidden="true">↗</span><span class="sr-only"> ({s.event.newTab})</span></a></p>}
               </div>
               {posterFor(e) && <Image src={posterFor(e)!} alt="" width={96} height={120} fit="cover" class="mp" />}
             </article>
@@ -194,6 +195,9 @@ const doorsIso = featured?.date ? `${featured.date}T${featured.doors ?? '19:00'}
   .mini :global(.mp) { flex: 0 0 72px; width: 72px; height: 90px; object-fit: cover; border-radius: 10px; transform: rotate(3deg); box-shadow: 0 10px 24px rgba(0,0,0,.5); transition: transform .3s; }
   .mini:hover :global(.mp) { transform: rotate(0) scale(1.06); }
   .org { margin: 6px 0 0; font-size: 13px; color: var(--peach); font-weight: 600; }
+  .tk { margin: 10px 0 0; }
+  .tk a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .tk a:hover { background: var(--coral); color: var(--accent-ink); }
   .small { font-size: 15px; margin: 6px 0 0; }
   .next { background: var(--accent); color: var(--accent-ink); border-radius: 24px; padding: 24px; }
   .next h3 { font-size: 24px; } .next p { margin: 8px 0 14px; }
