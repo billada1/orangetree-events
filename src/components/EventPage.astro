@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { events, isUpcoming, type EventItem } from '../data/events';
 import { artistBySlug } from '../data/artists';
@@ -29,6 +29,11 @@ const phAlt = own ? own.alt[lang] : lead ? lead.name : '';
 // framed like a poster, over a blurred copy of itself.
 const wide = !!ph && ph.src.width >= 1600 && ph.src.width / ph.src.height >= 1.25;
 const framed = !poster && !!ph && !wide;
+// Owner, 18 Dec 2026: on a phone the framed picture fills the whole screen behind the title instead (a portrait photo
+// suits a phone), so the header holds one <picture>: sharp and full-screen on phones, blurred behind the frame on
+// larger screens. Only one of the two is downloaded.
+const phone = framed ? await getImage({ src: ph!.src, widths: upTo([480, 640, 828, 1080, 1290, 1600], ph!.src.width), quality: 82, format: 'webp' }) : null;
+const soft = framed ? await getImage({ src: ph!.src, widths: [240, 480], quality: 50, format: 'webp' }) : null;
 const role = roleLine(e, lang);
 const performers = (e.artists ?? []).map(artistBySlug).filter(Boolean);
 const evLd = eventJsonLd(e, lang, Astro.site!);
@@ -54,11 +59,14 @@ const sameName = events.filter((x) => x.title[lang] === e.title[lang]).length > 
 const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice(0, 4)})` : e.title[lang];
 ---
 <Base lang={lang} title={pageTitle} description={desc} jsonLd={ld} noindex={!!e.confirm && !e.date}>
-  <section class:list={['top', { withPoster: !!poster || framed, plain: !poster && !ph }]}>
+  <section class:list={['top', { withPoster: !!poster || framed, framed, plain: !poster && !ph }]}>
     {poster
       ? <Image src={poster} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />
       : framed
-        ? <Image src={ph!.src} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />
+        ? <picture>
+            <source media="(max-width: 900px)" srcset={phone!.srcSet.attribute} sizes="100vw" type="image/webp" />
+            <img src={soft!.src} srcset={soft!.srcSet.attribute} sizes="100vw" alt={phAlt} class="bg blur-d" width={ph!.src.width} height={ph!.src.height} loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
         : ph
           ? <Image src={ph.src} alt={phAlt} widths={upTo(HERO_WIDTHS, ph.src.width)} sizes="100vw" quality={80} class="bg" loading="eager" fetchpriority="high" />
           : <div class="bg brandbg" aria-hidden="true"></div>}
@@ -77,8 +85,8 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
         </figure>
       )}
       {framed && (
-        <figure class="poster photo">
-          <Image src={ph!.src} alt={phAlt} widths={upTo(FRAME_WIDTHS, ph!.src.width)} sizes="(max-width: 900px) 70vw, 380px" quality={85} loading="eager" fetchpriority="high" />
+        <figure class="poster photo" aria-hidden="true">
+          <Image src={ph!.src} alt="" widths={upTo(FRAME_WIDTHS, ph!.src.width)} sizes="(max-width: 900px) 70vw, 380px" quality={85} loading="lazy" />
         </figure>
       )}
     </div>
@@ -190,6 +198,13 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
   .stamp { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%) rotate(-12deg); padding: 10px 26px; border: 4px solid #fff; border-radius: 10px; background: #BF3E1E; color: #fff; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.2vw, 40px); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.45); white-space: nowrap; }
   .poster :global(img) { display: block; width: auto; height: auto; max-width: min(380px, 34vw); max-height: min(520px, 58vh); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
   .poster.photo { transform: none; animation-name: rise; }
+  .top :global(.blur-d) { filter: blur(40px) saturate(1.3) brightness(.55); transform: scale(1.2); }
+  @media (max-width: 900px) {
+    .top.framed { min-height: 100svh; height: auto; max-height: none; padding-top: 0; }
+    .top.framed :global(.blur-d) { filter: none; transform: none; object-position: 50% 22%; }
+    .top.framed .poster.photo { display: none; }
+    .top.framed .in { padding-top: 0; }
+  }
   .poster.photo:hover { transform: scale(1.02); }
   @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes drop-in { from { opacity: 0; transform: translateY(24px) rotate(4deg); } to { opacity: 1; transform: rotate(2.5deg); } }
