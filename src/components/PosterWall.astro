@@ -19,7 +19,7 @@ const rows = [all.filter((_, i) => i % 2 === 0), all.filter((_, i) => i % 2 === 
         {[...row, ...row].map(({ e, src }, i) => (
           <li aria-hidden={i >= row.length ? 'true' : undefined}>
             <a href={href(lang, `/events/${e.slug}/`)} tabindex={i >= row.length ? -1 : undefined} title={e.title[lang]}>
-              <Image src={src} alt={i >= row.length ? '' : e.title[lang]} height={360} widths={[240, 480]} sizes="240px" />
+              <Image src={src} alt={i >= row.length ? '' : e.title[lang]} height={360} widths={[240, 480]} sizes="240px" quality={82} />
             </a>
           </li>
         ))}

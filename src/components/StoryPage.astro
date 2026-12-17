@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import { upTo, HERO_WIDTHS } from '../lib/img';
 import Base from '../layouts/Base.astro';
 import { getStory, isoDate } from '../data/stories';
 import { artistBySlug } from '../data/artists';
@@ -14,6 +15,8 @@ const { fm, Content } = st;
 const translated = st.lang === lang;
 const date = isoDate(fm.date);
 const hero = storyImage(fm.hero, lang);
+// Owner, 17 Dec 2026: a story photo under 1600px wide, or a portrait, is framed over a blur like a poster, not stretched.
+const boxed = hero.poster || hero.src.width < 1600 || hero.src.height >= hero.src.width;
 const ev = fm.event ? eventBySlug(fm.event) : undefined;
 const evUp = ev ? isUpcoming(ev) : false;
 // Everyone on the night's bill (owner, 27 Nov 2026: Nihat Ziyalan with Nida Rock at Meyhane Gecesi), the story's own artist first.
@@ -29,21 +32,21 @@ import Signup from './Signup.astro';
 <Base lang={lang} title={fm.title} description={fm.excerpt.length >= 70 ? fm.excerpt : `${fm.excerpt} ${lang === 'tr' ? 'Orange Tree Events arşivinden, Sydney.' : 'From the Orange Tree Events archive, Sydney.'}`} image={heroImg.src} jsonLd={ld} hasTranslation={translated}>
   <div class="progress" aria-hidden="true"></div>
   <section class="top">
-    <Image src={hero.src} alt={hero.poster ? '' : hero.alt} widths={[480, 768, 1024, 1600]} sizes="100vw" quality={70} class:list={['bg', { blur: hero.poster }]} loading="eager" fetchpriority="high" />
+    <Image src={hero.src} alt={boxed ? '' : hero.alt} widths={boxed ? [240, 480] : upTo(HERO_WIDTHS, hero.src.width)} sizes="100vw" quality={boxed ? 50 : 80} class:list={['bg', { blur: boxed }]} loading="eager" fetchpriority="high" />
     <div class="shade" aria-hidden="true"></div>
     <div class="in">
       <p class="eyebrow">{s.stories.fromArchive} · <time datetime={date}>{fmtDate(date, lang, { weekday: true })}</time></p>
       <h1>{fm.title}</h1>
       <p class="by">Orange Tree Events{fm.photographer && <> · {lang === 'tr' ? 'Fotoğraflar' : 'Photos'}: {fm.photographer}</>}{bill.map((x) => <> · <a href={href(lang, `/artists/${x.slug}/`)}>{x.name}</a></>)}</p>
     </div>
-    {hero.poster && <figure class="pf"><Image src={hero.src} alt={hero.alt} widths={[320, 560]} sizes="(max-width: 760px) 46vw, 280px" loading="eager" /></figure>}
+    {boxed && <figure class:list={['pf', { photo: !hero.poster }]}><Image src={hero.src} alt={hero.alt} widths={upTo([320, 560, 840, 1080], hero.src.width)} sizes={hero.poster ? '(max-width: 760px) 56vw, 280px' : '(max-width: 760px) 86vw, 460px'} quality={85} loading="eager" /></figure>}
   </section>
   <article class="prose" lang={st.lang === 'tr' ? 'tr' : 'en-AU'}>
     <Content />
   </article>
   {fm.wide && (() => { const w = storyImage(fm.wide, lang); return (
     <figure class="wide reveal">
-      <Image src={w.src} alt={w.alt} widths={[480, 800, 1328]} sizes="(max-width: 1440px) 100vw, 1328px" quality={72} />
+      <Image src={w.src} alt={w.alt} widths={upTo([640, 960, 1328, 1920, 2656], w.src.width)} sizes="(max-width: 1440px) 100vw, 1328px" quality={80} />
     </figure>); })()}
   {fm.timeline && (
     <section class="tl reveal" aria-labelledby="tl-h">
@@ -53,7 +56,7 @@ import Signup from './Signup.astro';
   )}
   {fm.gallery && (
     <section class="gal reveal" aria-label={s.stories.photos}>
-      {fm.gallery.map((k) => { const g = storyImage(k, lang); return <Image src={g.src} alt={g.alt} widths={[360, 540, 720, 900]} sizes="(max-width: 760px) calc(100vw - 40px), 50vw" quality={72} class:list={[{ contain: g.poster }]} />; })}
+      {fm.gallery.map((k) => { const g = storyImage(k, lang); return <Image src={g.src} alt={g.alt} widths={upTo([360, 540, 720, 960, 1280, 1600], g.src.width)} sizes="(max-width: 760px) calc(100vw - 40px), 50vw" quality={80} class:list={[{ contain: g.poster }]} />; })}
     </section>
   )}
   <div class="end">
@@ -73,9 +76,10 @@ import Signup from './Signup.astro';
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,11,10,.5), transparent 30%, rgba(13,11,10,.96)); }
   .top :global(.bg.blur) { filter: blur(28px) saturate(1.25) brightness(.7); transform: scale(1.15); }
   .pf { position: absolute; right: max(var(--pad), calc(50% - 560px)); top: 120px; width: min(280px, 34vw); margin: 0; transform: rotate(3deg); z-index: 1; }
+  .pf.photo { width: min(460px, 40vw); transform: none; }
   .pf :global(img) { width: 100%; height: auto; max-height: 48vh; object-fit: contain; border-radius: 10px; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
   .gal :global(img.contain) { object-fit: contain; background: #0d0b0a; }
-  @media (max-width: 760px) { .pf { position: relative; right: auto; top: auto; margin: 96px auto 0; width: 56vw; } .top { flex-direction: column; justify-content: flex-end; } }
+  @media (max-width: 760px) { .pf { position: relative; right: auto; top: auto; margin: 96px auto 0; width: 56vw; } .pf.photo { width: 86vw; } .top { flex-direction: column; justify-content: flex-end; } }
   .in { position: relative; width: 100%; max-width: 980px; margin: 0 auto; padding: 0 var(--pad) 56px; }
   h1 { font-weight: 800; font-size: clamp(40px, 6vw, 84px); line-height: .96; letter-spacing: .02em; }
   .by { margin: 18px 0 0; font-size: 15px; color: var(--ink-2); } .by a { color: var(--coral); text-decoration: underline; }

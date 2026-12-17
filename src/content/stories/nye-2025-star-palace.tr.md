@@ -3,9 +3,9 @@ title: "2025’e Star Palace’ta merhaba"
 date: 2024-12-31
 event: nye-2025
 artist: tahir-bilgic
-hero: nye2025dance
+hero: nye2025stage
 excerpt: "Mikrofonda Tahir Bilgiç, canlı orkestrayla Halil & Özkan ve DJ Gurbz: ATAM 2025’i Fairfield’da böyle karşıladı."
-gallery: [nye2025tahir, nye2025stage, nye2025floor, "poster:nye-2025"]
+gallery: [nye2025tahir, nye2025dance, nye2025floor, "poster:nye-2025"]
 ---
 
 2024’ün son gecesinde ATAM ve Orange Tree Events, 2025’i Fairfield’daki Star Palace Reception’da birlikte karşıladı.

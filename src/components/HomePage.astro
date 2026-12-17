@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { upTo } from '../lib/img';
 import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Archive from './Archive.astro';
@@ -60,7 +61,7 @@ const doorsIso = featured?.date ? `${featured.date}T${featured.doors ?? '19:00'}
     <div class="on-grid">
       {featured && (
         <article class="feature reveal">
-          <Image src={photos[featured.image ?? 'nye2025stage'].src} alt={photos[featured.image ?? 'nye2025stage'].alt[lang]} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 100vw, 60vw" quality={70} class="bg" />
+          <Image src={photos[featured.image ?? 'nye2025stage'].src} alt={photos[featured.image ?? 'nye2025stage'].alt[lang]} widths={upTo([640, 960, 1280, 1600, 1920, 2400], photos[featured.image ?? 'nye2025stage'].src.width)} sizes="(max-width: 900px) 100vw, 60vw" quality={80} class="bg" />
           <div class="shade" aria-hidden="true"></div>
           <div class="body">
             <p class="pill"><span class="dotp" aria-hidden="true"></span>{s.on.onSale}</p>
@@ -88,7 +89,7 @@ const doorsIso = featured?.date ? `${featured.date}T${featured.doors ?? '19:00'}
                 {roleLine(e, lang) && <p class="org">{roleLine(e, lang)}</p>}
                 {(e.tickets?.url ?? e.externalUrl) && <p class="tk"><a href={e.tickets?.url ?? e.externalUrl} rel="noopener" target="_blank" data-ticket={e.slug}>{s.nav.getTickets} <span aria-hidden="true">↗</span><span class="sr-only"> ({s.event.newTab})</span></a></p>}
               </div>
-              {posterFor(e) && <Image src={posterFor(e)!} alt="" width={96} height={120} fit="cover" class="mp" />}
+              {posterFor(e) && <Image src={posterFor(e)!} alt="" width={96} height={120} densities={[1, 2]} fit="cover" class="mp" />}
             </article>
           );
         })}

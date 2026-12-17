@@ -3,9 +3,9 @@ title: "Welcoming 2025 at Star Palace"
 date: 2024-12-31
 event: nye-2025
 artist: tahir-bilgic
-hero: nye2025dance
+hero: nye2025stage
 excerpt: "Tahir Bilgiç on the mic, Halil & Özkan with a live orchestra and DJ Gurbz: how ATAM welcomed 2025 in Fairfield."
-gallery: [nye2025tahir, nye2025stage, nye2025floor, "poster:nye-2025"]
+gallery: [nye2025tahir, nye2025dance, nye2025floor, "poster:nye-2025"]
 ---
 
 On New Year’s Eve 2024, ATAM and Orange Tree Events welcomed 2025 together at Star Palace Reception in Fairfield.

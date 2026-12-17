@@ -8,6 +8,7 @@ import { eventJsonLd } from '../data/schema';
 import { posterFor, artistImage, thumbFor } from '../data/media';
 import { roleLine } from '../data/roles';
 import { googleCalUrl } from '../lib/calendar';
+import { upTo, HERO_WIDTHS, FRAME_WIDTHS } from '../lib/img';
 import Signup from './Signup.astro';
 import Countdown from './Countdown.astro';
 import { t, href, fmtDate, type Lang } from '../i18n/ui';
@@ -23,6 +24,11 @@ const own = e.image ? photos[e.image] : undefined;
 const lead = !own && !poster ? (e.artists ?? []).map(artistBySlug).find((a) => a && artistImage(a)) : undefined;
 const ph = own ?? (lead ? { src: artistImage(lead)!.src, alt: { en: lead.name, tr: lead.name } } : undefined) ?? (e.kind === 'nye' ? photos.nye2023screen : undefined);
 const phAlt = own ? own.alt[lang] : lead ? lead.name : '';
+// Owner, 17 Dec 2026: never stretch a small or portrait picture across the whole header (it went soft and was
+// cropped to a face). Only a landscape photo at least 1600px wide fills the header; anything else is shown whole,
+// framed like a poster, over a blurred copy of itself.
+const wide = !!ph && ph.src.width >= 1600 && ph.src.width / ph.src.height >= 1.25;
+const framed = !poster && !!ph && !wide;
 const role = roleLine(e, lang);
 const performers = (e.artists ?? []).map(artistBySlug).filter(Boolean);
 const evLd = eventJsonLd(e, lang, Astro.site!);
@@ -48,12 +54,14 @@ const sameName = events.filter((x) => x.title[lang] === e.title[lang]).length > 
 const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice(0, 4)})` : e.title[lang];
 ---
 <Base lang={lang} title={pageTitle} description={desc} jsonLd={ld} noindex={!!e.confirm && !e.date}>
-  <section class:list={['top', { withPoster: !!poster, plain: !poster && !ph }]}>
+  <section class:list={['top', { withPoster: !!poster || framed, plain: !poster && !ph }]}>
     {poster
       ? <Image src={poster} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />
-      : ph
-        ? <Image src={ph.src} alt={phAlt} widths={[480, 768, 1024, 1600]} sizes="100vw" quality={70} class="bg" loading="eager" fetchpriority="high" />
-        : <div class="bg brandbg" aria-hidden="true"></div>}
+      : framed
+        ? <Image src={ph!.src} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />
+        : ph
+          ? <Image src={ph.src} alt={phAlt} widths={upTo(HERO_WIDTHS, ph.src.width)} sizes="100vw" quality={80} class="bg" loading="eager" fetchpriority="high" />
+          : <div class="bg brandbg" aria-hidden="true"></div>}
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap in">
       <div class="txt">
@@ -64,8 +72,13 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
       </div>
       {poster && (
         <figure class:list={['poster', { off: e.cancelled }]}>
-          <Image src={poster} alt={`${lang === 'tr' ? 'Afiş' : 'Poster'}: ${e.title[lang]}${e.cancelled ? (lang === 'tr' ? ' (iptal edildi)' : ' (cancelled)') : ''}`} widths={[360, 540, 800]} sizes="(max-width: 900px) 70vw, 380px" loading="eager" fetchpriority="high" />
+          <Image src={poster} alt={`${lang === 'tr' ? 'Afiş' : 'Poster'}: ${e.title[lang]}${e.cancelled ? (lang === 'tr' ? ' (iptal edildi)' : ' (cancelled)') : ''}`} widths={upTo(FRAME_WIDTHS, poster.width)} sizes="(max-width: 900px) 70vw, 380px" quality={85} loading="eager" fetchpriority="high" />
           {e.cancelled && <span class="stamp" aria-hidden="true">{lang === 'tr' ? 'İptal' : 'Cancelled'}</span>}
+        </figure>
+      )}
+      {framed && (
+        <figure class="poster photo">
+          <Image src={ph!.src} alt={phAlt} widths={upTo(FRAME_WIDTHS, ph!.src.width)} sizes="(max-width: 900px) 70vw, 380px" quality={85} loading="eager" fetchpriority="high" />
         </figure>
       )}
     </div>
@@ -141,7 +154,7 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
       <ul class="rl">
         {related.map((x) => { const p = thumbFor(x); return (
           <li><a href={href(lang, `/events/${x.slug}/`)}>
-            {p ? <Image src={p} alt="" widths={[160, 320]} sizes="80px" class="rp" /> : <span class="rp rp0" aria-hidden="true"><img src="/emblem.svg" alt="" width="28" height="32" /></span>}
+            {p ? <Image src={p} alt="" widths={[128, 192]} sizes="64px" quality={80} class="rp" /> : <span class="rp rp0" aria-hidden="true"><img src="/emblem.svg" alt="" width="28" height="32" /></span>}
             <span class="rt"><span class="rn">{x.title[lang]}</span><span class="muted">{x.date ? fmtDate(x.date, lang, { year: true }) : x.year}</span></span>
           </a></li>
         ); })}
@@ -176,6 +189,9 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
   /* A cancelled night keeps its poster as a record, stamped so its prices and booking link are not taken as live. */
   .stamp { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%) rotate(-12deg); padding: 10px 26px; border: 4px solid #fff; border-radius: 10px; background: #BF3E1E; color: #fff; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.2vw, 40px); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.45); white-space: nowrap; }
   .poster :global(img) { display: block; width: auto; height: auto; max-width: min(380px, 34vw); max-height: min(520px, 58vh); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .poster.photo { transform: none; animation-name: rise; }
+  .poster.photo:hover { transform: scale(1.02); }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes drop-in { from { opacity: 0; transform: translateY(24px) rotate(4deg); } to { opacity: 1; transform: rotate(2.5deg); } }
   @media (max-width: 900px) { .in { flex-direction: column-reverse; align-items: flex-start; padding-top: 110px; } .poster :global(img) { max-width: min(300px, 70vw); max-height: 60vh; } .top.withPoster { height: auto; max-height: none; } }
   @media (prefers-reduced-motion: reduce) { .poster { animation: none; transform: none; } }
