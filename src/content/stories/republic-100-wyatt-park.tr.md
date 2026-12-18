@@ -2,9 +2,9 @@
 title: "Cumhuriyet 100: yüz yıl, Lidcombe’da hep birlikte"
 date: 2023-10-29
 event: republic-100
-hero: r100Crowd
+hero: r100Halay
 excerpt: "Türkiye Cumhuriyeti’nin 100. yılı için Wyatt Park’ta, ATAM’ın düzenlemesinde ücretsiz bir gün: geçit töreninden havai fişeklere."
-gallery: [r100Dancers, r100Circle, r100Cheering, r100Sikma, r100FlagStage, r100Banner, "poster:republic-100"]
+gallery: [r100Flags, r100Crowd, r100Dancers, r100Circle, r100Cheering, r100Sikma, r100FlagStage, r100Banner, "poster:republic-100"]
 ---
 
 Türkiye Cumhuriyeti’nin 100. yıl dönümü olan 29 Ekim 2023 Pazar günü, Lidcombe’daki Wyatt Park, Sydney’nin dört bir yanından gelen ailelerle doldu. Ücretsiz şenlik öğlen başladı, akşam dokuza kadar sürdü.

@@ -21,6 +21,10 @@ import burayPoint from '../assets/photos/buray-point.jpg';
 import burayGuitar from '../assets/photos/buray-guitar.jpg';
 import burayCrowd from '../assets/photos/buray-crowd.jpg';
 import buraySydney from '../assets/photos/buray-sydney.jpg';
+import sabotajStage from '../assets/photos/sabotaj-stage.jpg';
+import afaraUgur from '../assets/photos/afara-ugur-aslan.jpg';
+import r100Halay from '../assets/brochure/r100-halay-2560.jpg';
+import r100Flags from '../assets/brochure/r100-flags-2400.jpg';
 import tvHosts from '../assets/photos/turkish-vibes-hosts.webp';
 import tvPlanning from '../assets/photos/turkish-vibes-planning.webp';
 import seksendortBand from '../assets/photos/seksendort-2024.jpg';
@@ -81,6 +85,10 @@ export const photos: Record<string, Photo> = {
   seksendortBand: { src: seksendortBand, alt: { en: 'Seksendört backstage at the Metro Theatre, Sydney, after their February 2024 concert', tr: 'Seksendört, Şubat 2024 konserinin ardından Sydney Metro Theatre’ın kulisinde' } },
   alay57: { src: alay57, alt: { en: 'Bülent Ada of Orange Tree with a cast member in uniform in front of the 57th Regiment and the ANZACs backdrop', tr: 'Orange Tree’den Bülent Ada, 57. Alay ve Anzaklar fonunun önünde üniformalı bir oyuncuyla' } },
   nye2025dance: { src: nye2025dance, alt: { en: 'Guests dancing hand in hand in front of the New Year 2025 stage at Star Palace', tr: 'Star Palace’ta Yılbaşı 2025 sahnesinin önünde el ele dans eden konuklar' } },
+  sabotajStage: { src: sabotajStage, alt: { en: 'Barış Atay and Bülent Emrah Parlak on stage in Sabotaj, in front of a red curtain', tr: 'Barış Atay ve Bülent Emrah Parlak, kırmızı perde önünde Sabotaj sahnesinde' } },
+  afaraUgur: { src: afaraUgur, alt: { en: 'Uğur Aslan on stage with arms wide open, his orchestra behind him', tr: 'Uğur Aslan sahnede kollarını açmış, arkasında orkestrası' } },
+  r100Halay: { src: r100Halay, alt: { en: 'Hundreds join a huge halay circle on the grass at Wyatt Park for Republic 100, some in traditional costume', tr: 'Cumhuriyet 100’de Wyatt Park’ta çimenlerde, bazıları yöresel kıyafetli yüzlerce kişi dev bir halay halkasında' } },
+  r100Flags: { src: r100Flags, alt: { en: 'A cheering crowd waves Turkish flags under the sun at Republic 100', tr: 'Cumhuriyet 100’de güneş altında Türk bayrakları sallayan coşkulu kalabalık' } },
   burayPoint: { src: burayPoint, alt: { en: 'Buray on stage, pointing out to the crowd', tr: 'Buray sahnede, kalabalığı işaret ediyor' } },
   burayGuitar: { src: burayGuitar, alt: { en: 'Buray singing at the microphone with his guitar, in a red jacket', tr: 'Kırmızı ceketiyle gitar çalıp mikrofonda şarkı söyleyen Buray' } },
   burayCrowd: { src: burayCrowd, alt: { en: 'Buray with his arm raised in front of a packed outdoor crowd', tr: 'Kalabalık bir açık hava konserinde kolunu kaldırmış Buray' } },
@@ -88,6 +96,7 @@ export const photos: Record<string, Photo> = {
 };
 
 export const heroSlides: { key: string; cap: L; px: number }[] = [
+  { key: 'r100Halay', cap: { en: 'Republic 100 · the halay at Wyatt Park · 2023', tr: 'Cumhuriyet 100 · Wyatt Park’ta halay · 2023' }, px: 0 },
   { key: 'heroStage', cap: { en: 'İlyas Yalçıntaş · Max Watt’s · Dec 2018', tr: 'İlyas Yalçıntaş · Max Watt’s · Aralık 2018' }, px: -1 },
   { key: 'oldLiveBand', cap: { en: 'Live in Sydney', tr: 'Sydney’de canlı' }, px: 1 },
   { key: 'nye2023screen', cap: { en: 'New Year’s Eve · welcome 2023 · with ATAM', tr: 'Yılbaşı · 2023’e merhaba · ATAM ile' }, px: -1 },

@@ -32,9 +32,10 @@ const ph = poster
   ? (big(own) ? own : !own && big(leadPh) ? leadPh : undefined)
   : (own ?? leadPh ?? (e.kind === 'nye' ? photos.nye2023screen : undefined));
 const phAlt = ph === own && own ? own.alt[lang] : ph === leadPh && lead ? lead.name : '';
-const focus = ph === leadPh && lead ? `fp-${lead.slug}` : '';
+const focus = ph === leadPh && lead ? `fp-${lead.slug}` : ph && ph === own ? `fp-${e.image}` : '';
 // Owner, 18 Dec 2026: an artist with several big stage photos gets a slow full-screen slideshow instead of one photo.
-const slides = !own && lead?.slides ? lead.slides.filter((k) => photos[k] && photos[k].src.width >= 1600) : [];
+// Owner, 18 Dec 2026: an event can set its own slideshow (Republic 100's halay and crowd photos).
+const slides = (e.slides ?? (!own ? lead?.slides : undefined) ?? []).filter((k) => photos[k] && photos[k].src.width >= 1600);
 const show = slides.length >= 2;
 const full = show || big(ph);
 const framed = !poster && !!ph && !full;

@@ -2,9 +2,9 @@
 title: "Republic 100: a hundred years, celebrated in Lidcombe"
 date: 2023-10-29
 event: republic-100
-hero: r100Crowd
+hero: r100Halay
 excerpt: "A free day at Wyatt Park for the Republic of Türkiye’s centenary, organised with ATAM: from the parade to the fireworks."
-gallery: [r100Dancers, r100Circle, r100Cheering, r100Sikma, r100FlagStage, r100Banner, "poster:republic-100"]
+gallery: [r100Flags, r100Crowd, r100Dancers, r100Circle, r100Cheering, r100Sikma, r100FlagStage, r100Banner, "poster:republic-100"]
 ---
 
 On Sunday 29 October 2023, the hundredth anniversary of the Republic of Türkiye, Wyatt Park in Lidcombe filled with families from across Sydney for a free festival that ran from noon until nine at night.
