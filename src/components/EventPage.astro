@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { events, isUpcoming, type EventItem } from '../data/events';
 import { artistBySlug } from '../data/artists';
@@ -17,21 +18,24 @@ const { lang, e } = Astro.props;
 const s = t(lang);
 const up = isUpcoming(e);
 const poster = posterFor(e, lang);
-// The event's own photo, or for NYE a past NYE photo shown as decoration. Other nights without a poster or
-// photo get a designed brand header rather than an unrelated stock photo.
+// The event's own photo, else the first performer's own photo (never a stock photo), else for NYE a past NYE photo.
+// Other nights without a poster or photo get a designed brand header rather than an unrelated stock photo.
 const own = e.image ? photos[e.image] : undefined;
-// Failing that, the first performer's own photo (never a stock photo).
-const lead = !own && !poster ? (e.artists ?? []).map(artistBySlug).find((a) => a && artistImage(a)) : undefined;
-const ph = own ?? (lead ? { src: artistImage(lead)!.src, alt: { en: lead.name, tr: lead.name } } : undefined) ?? (e.kind === 'nye' ? photos.nye2023screen : undefined);
-const phAlt = own ? own.alt[lang] : lead ? lead.name : '';
-// Owner, 17 Dec 2026: never stretch a small or portrait picture across the whole header (it went soft and was
-// cropped to a face). Only a landscape photo at least 1600px wide fills the header; anything else is shown whole,
-// framed like a poster, over a blurred copy of itself.
-const wide = !!ph && ph.src.width >= 1600 && ph.src.width / ph.src.height >= 1.25;
-const framed = !poster && !!ph && !wide;
-// Owner, 18 Dec 2026: on a phone the framed picture fills the whole screen behind the title instead (a portrait photo
-// suits a phone), so the header holds one <picture>: sharp and full-screen on phones, blurred behind the frame on
-// larger screens. Only one of the two is downloaded.
+const lead = !own ? (e.artists ?? []).map(artistBySlug).find((a) => a && artistImage(a)) : undefined;
+const leadPh = lead ? { src: artistImage(lead)!.src, alt: { en: lead.name, tr: lead.name } } : undefined;
+// Owner, 18 Dec 2026: the header is a full-screen action shot, with the poster beside the title when there is one.
+// A photo fills the screen only when it is at least 1600px wide (sharp on large screens); a smaller one never
+// replaces a poster's header, and without a poster it is framed over a blur of itself instead of stretched.
+const big = (x?: { src: ImageMetadata }) => !!x && x.src.width >= 1600;
+const ph = poster
+  ? (big(own) ? own : !own && big(leadPh) ? leadPh : undefined)
+  : (own ?? leadPh ?? (e.kind === 'nye' ? photos.nye2023screen : undefined));
+const phAlt = ph === own && own ? own.alt[lang] : ph === leadPh && lead ? lead.name : '';
+const focus = ph === leadPh && lead ? `fp-${lead.slug}` : '';
+const full = big(ph);
+const framed = !poster && !!ph && !full;
+// On a phone a framed picture fills the screen behind the title (a portrait suits a phone): one <picture>, sharp and
+// full-screen on phones, blurred behind the frame on larger screens, so only one copy downloads.
 const phone = framed ? await getImage({ src: ph!.src, widths: upTo([480, 640, 828, 1080, 1290, 1600], ph!.src.width), quality: 82, format: 'webp' }) : null;
 const soft = framed ? await getImage({ src: ph!.src, widths: [240, 480], quality: 50, format: 'webp' }) : null;
 const role = roleLine(e, lang);
@@ -59,17 +63,17 @@ const sameName = events.filter((x) => x.title[lang] === e.title[lang]).length > 
 const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice(0, 4)})` : e.title[lang];
 ---
 <Base lang={lang} title={pageTitle} description={desc} jsonLd={ld} noindex={!!e.confirm && !e.date}>
-  <section class:list={['top', { withPoster: !!poster || framed, framed, plain: !poster && !ph }]}>
-    {poster
+  <section class:list={['top', { withPoster: !!poster || framed, framed, full, plain: !poster && !ph }]}>
+    {full
+      ? <Image src={ph!.src} alt={phAlt} widths={upTo(HERO_WIDTHS, ph!.src.width)} sizes="100vw" quality={80} class={`bg ${focus}`} loading="eager" fetchpriority="high" />
+      : poster
       ? <Image src={poster} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />
       : framed
         ? <picture>
             <source media="(max-width: 900px)" srcset={phone!.srcSet.attribute} sizes="100vw" type="image/webp" />
             <img src={soft!.src} srcset={soft!.srcSet.attribute} sizes="100vw" alt={phAlt} class="bg blur-d" width={ph!.src.width} height={ph!.src.height} loading="eager" fetchpriority="high" decoding="async" />
           </picture>
-        : ph
-          ? <Image src={ph.src} alt={phAlt} widths={upTo(HERO_WIDTHS, ph.src.width)} sizes="100vw" quality={80} class="bg" loading="eager" fetchpriority="high" />
-          : <div class="bg brandbg" aria-hidden="true"></div>}
+        : <div class="bg brandbg" aria-hidden="true"></div>}
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap in">
       <div class="txt">
@@ -198,6 +202,8 @@ const pageTitle = sameName ? `${e.title[lang]} (${(e.date ?? e.year ?? '').slice
   .stamp { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%) rotate(-12deg); padding: 10px 26px; border: 4px solid #fff; border-radius: 10px; background: #BF3E1E; color: #fff; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.2vw, 40px); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.45); white-space: nowrap; }
   .poster :global(img) { display: block; width: auto; height: auto; max-width: min(380px, 34vw); max-height: min(520px, 58vh); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
   .poster.photo { transform: none; animation-name: rise; }
+  /* a full-screen action shot: the whole first screen, the title (and poster) over its darker lower part */
+  .top.full { min-height: 100svh; height: auto; max-height: none; }
   .top :global(.blur-d) { filter: blur(40px) saturate(1.3) brightness(.55); transform: scale(1.2); }
   @media (max-width: 900px) {
     .top.framed { min-height: 100svh; height: auto; max-height: none; padding-top: 0; }
