@@ -1,0 +1,41 @@
+---
+// A full-screen slideshow behind a page header (owner, 18 Dec 2026): the photos cross-fade slowly with a gentle
+// zoom. The first photo loads at once; the rest load quietly after it. Without JavaScript, or with reduced motion,
+// the first photo simply stays.
+import { Image } from 'astro:assets';
+import { photos } from '../data/photos';
+import { upTo, HERO_WIDTHS } from '../lib/img';
+interface Props { keys: string[] }
+const { keys } = Astro.props;
+const list = keys.map((k) => ({ k, p: photos[k] })).filter((x) => x.p);
+---
+<div class="slides" data-slides aria-hidden="true">
+  {list.map(({ k, p }, i) => (
+    <Image src={p.src} alt="" widths={upTo(HERO_WIDTHS, p.src.width)} sizes="100vw" quality={80}
+      class:list={['bg', 'slide', `fp-${k}`, { on: i === 0 }]} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
+  ))}
+</div>
+<style>
+  .slides { position: absolute; inset: 0; overflow: hidden; }
+  .slides :global(.slide) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.8s ease, transform 9s linear; }
+  .slides :global(.slide.on) { opacity: 1; transform: scale(1); }
+  @media (prefers-reduced-motion: reduce) { .slides :global(.slide) { transition: none; transform: none; } }
+</style>
+<script>
+  // Cross-fade every 6.5 seconds; pause while the tab is hidden or the header is off screen.
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
+    const imgs = [...root.querySelectorAll<HTMLImageElement>('img')];
+    if (imgs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    imgs.slice(1).forEach((im) => { im.loading = 'eager'; });
+    let i = 0, visible = true, timer = 0;
+    const step = () => {
+      const next = imgs[(i + 1) % imgs.length];
+      if (!next.complete) return;
+      imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; next.classList.add('on');
+    };
+    const run = () => { clearInterval(timer); if (visible && !document.hidden) timer = window.setInterval(step, 6500); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(root);
+    document.addEventListener('visibilitychange', run);
+    run();
+  });
+</script>

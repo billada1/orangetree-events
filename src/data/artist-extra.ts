@@ -106,7 +106,6 @@ export const extra: Record<string, ArtistExtra> = {
   },
   buray: {
     spotify: '1qZ684TB9E1BjH58btdtYd', youtube: 'UCC0ogmiR2DxBMcpBhTitNiA', wiki: { en: 'Buray', tr: 'Buray' },
-    credit: { by: 'Vincent Vega', licence: 'CC BY 4.0', file: 'Buray 2024 01.jpg' },
     bio: {
       en: ['Buray Hoşsöz is a Turkish Cypriot pop singer and songwriter, one of the most streamed voices in Turkish pop over the past decade. His songs mix big, warm choruses with heartfelt lyrics, and his live shows turn into one long singalong.'],
       tr: ['Buray Hoşsöz, son on yılda Türkçe popun en çok dinlenen seslerinden biri olan Kıbrıslı Türk şarkıcı ve söz yazarı. Şarkıları güçlü nakaratları içten sözlerle buluşturuyor; konserleri baştan sona hep bir ağızdan söylenen bir geceye dönüşüyor.'],

@@ -12,6 +12,7 @@ export interface Artist {
   local?: boolean; // Sydney-based act
   instagram?: string; // handle without @
   gallery?: string[];
+  slides?: string[]; // keys in photos: a full-screen slideshow behind the artist's pages and nights (each at least 1600px wide)
   spotify?: string;
   youtube?: string;
   wiki?: { en?: string; tr?: string };
@@ -45,7 +46,7 @@ const list: Artist[] = [
       { label: { en: 'Award', tr: 'Ödül' }, value: 'Altın Kelebek, Best Debut by a Soloist (2015)' },
     ],
   },
-  { slug: 'buray', image: 'buray', instagram: 'buraymusic', name: 'Buray', role: singer },
+  { slug: 'buray', image: 'buray', instagram: 'buraymusic', name: 'Buray', role: singer, slides: ['burayPoint', 'burayGuitar', 'burayCrowd', 'buraySydney'], gallery: ['burayPoint', 'burayGuitar', 'burayCrowd', 'buraySydney'] },
   { slug: 'teoman', image: 'teoman', instagram: 'teomanofficial', name: 'Teoman', role: { en: 'Rock singer and songwriter', tr: 'Rock şarkıcısı, söz yazarı' } },
   { slug: 'mogollar', image: 'mogollar', gallery: ['mogollarPortrait'], name: 'Moğollar', role: { en: 'Anatolian rock band, since 1967', tr: '1967’den beri Anadolu rock grubu' } },
   { slug: 'cahit-berkay', image: 'cahit-berkay', name: 'Cahit Berkay', role: { en: 'Musician, Moğollar', tr: 'Müzisyen, Moğollar' } },

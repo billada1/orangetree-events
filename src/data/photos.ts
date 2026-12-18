@@ -16,6 +16,11 @@ import nye2025stage from '../assets/photos/nye-2025-stage.webp';
 import nye2025floor from '../assets/photos/nye-2025-floor.webp';
 import nye2025tahir from '../assets/photos/nye-2025-tahir.webp';
 import nye2025dance from '../assets/photos/nye-2025-dance.webp';
+// Owner, 18 Dec 2026: Buray photos and our Live in Sydney artwork, supplied by the owner, enlarged 4x in Canva.
+import burayPoint from '../assets/photos/buray-point.jpg';
+import burayGuitar from '../assets/photos/buray-guitar.jpg';
+import burayCrowd from '../assets/photos/buray-crowd.jpg';
+import buraySydney from '../assets/photos/buray-sydney.jpg';
 import tvHosts from '../assets/photos/turkish-vibes-hosts.webp';
 import tvPlanning from '../assets/photos/turkish-vibes-planning.webp';
 import seksendortBand from '../assets/photos/seksendort-2024.jpg';
@@ -76,6 +81,10 @@ export const photos: Record<string, Photo> = {
   seksendortBand: { src: seksendortBand, alt: { en: 'Seksendört backstage at the Metro Theatre, Sydney, after their February 2024 concert', tr: 'Seksendört, Şubat 2024 konserinin ardından Sydney Metro Theatre’ın kulisinde' } },
   alay57: { src: alay57, alt: { en: 'Bülent Ada of Orange Tree with a cast member in uniform in front of the 57th Regiment and the ANZACs backdrop', tr: 'Orange Tree’den Bülent Ada, 57. Alay ve Anzaklar fonunun önünde üniformalı bir oyuncuyla' } },
   nye2025dance: { src: nye2025dance, alt: { en: 'Guests dancing hand in hand in front of the New Year 2025 stage at Star Palace', tr: 'Star Palace’ta Yılbaşı 2025 sahnesinin önünde el ele dans eden konuklar' } },
+  burayPoint: { src: burayPoint, alt: { en: 'Buray on stage, pointing out to the crowd', tr: 'Buray sahnede, kalabalığı işaret ediyor' } },
+  burayGuitar: { src: burayGuitar, alt: { en: 'Buray singing at the microphone with his guitar, in a red jacket', tr: 'Kırmızı ceketiyle gitar çalıp mikrofonda şarkı söyleyen Buray' } },
+  burayCrowd: { src: burayCrowd, alt: { en: 'Buray with his arm raised in front of a packed outdoor crowd', tr: 'Kalabalık bir açık hava konserinde kolunu kaldırmış Buray' } },
+  buraySydney: { src: buraySydney, alt: { en: 'Buray in front of the Sydney Opera House: our Live in Sydney artwork', tr: 'Sydney Opera Binası önünde Buray: Live in Sydney görselimiz' } },
 };
 
 export const heroSlides: { key: string; cap: L; px: number }[] = [

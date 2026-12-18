@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { upTo, HERO_WIDTHS, FRAME_WIDTHS } from '../lib/img';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
+import HeroSlides from './HeroSlides.astro';
 import { events, isUpcoming } from '../data/events';
 import { artists, type Artist } from '../data/artists';
 import { photos } from '../data/photos';
@@ -24,6 +25,8 @@ const posterImg = img?.poster ? img.src : null;
 // Owner, 18 Dec 2026: a photo at least 1600px wide fills the header (portraits too, cropped to the face by its
 // fp- class); anything smaller is framed over a blur of itself rather than stretched.
 const framed = !!ph && ph.width < 1600;
+// Several big stage photos: a slow full-screen slideshow behind the name (owner, 18 Dec 2026).
+const slides = (a.slides ?? []).filter((k) => photos[k] && photos[k].src.width >= 1600);
 const wide = !!ph && ph.width / ph.height > 1.3;
 
 // Gallery: own photos first, then every poster from their shows.
@@ -111,7 +114,8 @@ const pageTitle = `${a.name} · ${a.role[lang]}`;
 ---
 <Base lang={lang} title={pageTitle} description={desc} jsonLd={ld} overlayHeader={!!(ph || posterImg)} noindex={!bio}>
   <section class:list={['top', { plain: !ph && !posterImg }]}>
-    {ph && !framed && <Image src={ph} alt={a.name} widths={upTo(HERO_WIDTHS, ph.width)} sizes="100vw" quality={80} class={`bg fp-${a.slug}`} loading="eager" fetchpriority="high" />}
+    {slides.length >= 2 && <HeroSlides keys={slides} />}
+    {ph && !framed && slides.length < 2 && <Image src={ph} alt={a.name} widths={upTo(HERO_WIDTHS, ph.width)} sizes="100vw" quality={80} class={`bg fp-${a.slug}`} loading="eager" fetchpriority="high" />}
     {framed && <Image src={ph!} alt="" widths={[320]} sizes="100vw" class="bg blur" loading="eager" />}
     {posterImg && <Image src={posterImg} alt="" widths={[240, 480]} sizes="100vw" quality={50} class="bg blur" loading="eager" />}
     {(ph || posterImg) && <div class="shade" aria-hidden="true"></div>}
